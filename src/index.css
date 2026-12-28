@@ -1,74 +1,155 @@
-@import 'tailwindcss';
-@import 'lenis/dist/lenis.css';
+/* ============================================================================
+   Kurnia Sandi — Architectural Portfolio Design System
+   Exact Dual Theme Surface Hierarchy (Light & Architectural Obsidian Dark)
+   ============================================================================ */
 
-@font-face {
-  font-family: 'Geist:Regular';
-  src: url('https://static.figma.com/font/Geist_wght__1') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Geist:Medium';
-  src: url('https://static.figma.com/font/Geist_wght__1') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Geist:SemiBold';
-  src: url('https://static.figma.com/font/Geist_wght__1') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Geist:Bold';
-  src: url('https://static.figma.com/font/Geist_wght__1') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-regular: 'Geist:Regular', Arial, sans-serif;
-  --font-medium: 'Geist:Medium', Arial, sans-serif;
-  --font-semibold: 'Geist:SemiBold', Arial, sans-serif;
-  --font-bold: 'Geist:Bold', Arial, sans-serif;
-  --color-ink: #171717;
-  --color-caption: #737373;
-  --color-rule: #e5e5e5;
-  --ease-architecture: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-surface: var(--bg-surface);
+  --color-card: var(--bg-card);
+  --color-media: var(--bg-media);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+  --color-secondary: var(--text-secondary);
+  --color-border-hairline: var(--border-hairline);
+  --color-pill-bg: var(--pill-bg);
+  --color-pill-ink: var(--pill-ink);
+}
+
+:root {
+  /* Light Mode (Default) */
+  --bg-surface: #FFFFFF;
+  --bg-card: #F8F8F8;
+  --bg-media: #F2F2F2;
+  --text-ink: #111111;
+  --text-muted: #666666;
+  --text-secondary: #3F3F46;
+  --border-hairline: #E5E5E5;
+  --pill-bg: #111111;
+  --pill-ink: #FFFFFF;
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --overlay-scrim: rgba(255, 255, 255, 0.94);
+  --cad-sheet-bg: #FFFFFF;
+  --cad-img-filter: none;
+  color-scheme: light;
+}
+
+.dark {
+  /* Architectural Obsidian Dark Mode */
+  --bg-surface: #0B0B0C;
+  --bg-card: #141416;
+  --bg-media: #1C1C1F;
+  --text-ink: #F4F4F6;
+  --text-muted: #A1A1AA;
+  --text-secondary: #D4D4D8;
+  --border-hairline: #27272A;
+  --pill-bg: #F4F4F6;
+  --pill-ink: #0B0B0C;
+  --header-bg: rgba(11, 11, 12, 0.88);
+  --overlay-scrim: rgba(11, 11, 12, 0.94);
+  --cad-sheet-bg: #F3F3F5;
+  --cad-img-filter: brightness(0.92) contrast(1.04);
+  color-scheme: dark;
 }
 
 @layer base {
   html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-surface);
+    color: var(--text-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    font-family: var(--font-regular);
-    color: var(--color-ink);
-    background: white;
     overflow-x: clip;
   }
 
-  button:not(:disabled) { cursor: pointer; }
-
-  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+  body {
+    background-color: var(--bg-surface);
+    color: var(--text-ink);
+    transition: background-color 500ms ease-out, color 500ms ease-out;
+    overflow-x: clip;
+    min-height: 100vh;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
-    }
+  ::selection {
+    background-color: var(--pill-bg);
+    color: var(--pill-ink);
+  }
+}
+
+/* CAD drawing container — crisp linework with soft anti-glare in Dark Mode */
+.cad-sheet {
+  background-color: var(--cad-sheet-bg);
+  transition: background-color 500ms ease-out, filter 500ms ease-out;
+}
+.cad-sheet img {
+  filter: var(--cad-img-filter);
+  transition: filter 500ms ease-out, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth Lenis baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Exact original architectural underline — subtle resting line + crisp left-to-right sweep */
+.link-sweep {
+  position: relative;
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-sweep:hover::after,
+.link-sweep:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect user reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
